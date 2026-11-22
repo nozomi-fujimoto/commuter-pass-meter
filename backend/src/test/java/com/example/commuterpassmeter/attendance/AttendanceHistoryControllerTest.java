@@ -1,11 +1,14 @@
 package com.example.commuterpassmeter.attendance;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.List;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -24,6 +27,37 @@ class AttendanceHistoryControllerTest {
 
     @Autowired
     private AttendanceRecordRepository repository;
+
+    @Test
+    void deletesOnlyTheRequestedRecordAndUpdatesHistoryAndMonthlySummary() throws Exception {
+        AttendanceRecord target = save(1, 10, "2026-10-01", 620);
+        AttendanceRecord remaining = save(1, 11, "2026-10-02", 620);
+
+        mockMvc.perform(delete("/api/attendance-records/{id}", target.id().value()))
+                .andExpect(status().isNoContent());
+        mockMvc.perform(get("/api/attendance-records"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(1))
+                .andExpect(jsonPath("$[0].id").value(remaining.id().value()));
+        mockMvc.perform(get("/api/attendance-records/monthly-summary"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].attendanceCount").value(1));
+        mockMvc.perform(delete("/api/attendance-records/{id}", target.id().value()))
+                .andExpect(status().isNotFound());
+    }
+
+    @Test
+    void rejectsOtherUsersRecordsAndInvalidIds() throws Exception {
+        AttendanceRecord otherUsersRecord = save(2, 20, "2026-10-01", 900);
+
+        mockMvc.perform(delete("/api/attendance-records/{id}", otherUsersRecord.id().value()))
+                .andExpect(status().isNotFound());
+        mockMvc.perform(delete("/api/attendance-records/{id}", 0))
+                .andExpect(status().isBadRequest());
+        mockMvc.perform(delete("/api/attendance-records/{id}", "invalid"))
+                .andExpect(status().isBadRequest());
+        assertEquals(List.of(otherUsersRecord), repository.findByUserId(new AttendanceUserId(2L)));
+    }
 
     @Test
     void returnsEmptyHistoryWithoutAnActivePass() throws Exception {

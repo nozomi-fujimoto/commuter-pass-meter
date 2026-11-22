@@ -15,4 +15,6 @@ public interface AttendanceRecordRepository {
     Optional<AttendanceRecord> findByUserIdAndAttendanceDate(AttendanceUserId userId, AttendanceDate attendanceDate);
 
     AttendanceRecord save(AttendanceRecord attendanceRecord);
+
+    boolean deleteByIdAndUserId(AttendanceRecordId id, AttendanceUserId userId);
 }

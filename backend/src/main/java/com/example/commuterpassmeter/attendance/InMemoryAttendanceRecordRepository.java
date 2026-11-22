@@ -18,6 +18,16 @@ class InMemoryAttendanceRecordRepository implements AttendanceRecordRepository {
     private final Map<AttendanceRecordId, AttendanceRecord> records = new LinkedHashMap<>();
 
     @Override
+    public synchronized boolean deleteByIdAndUserId(AttendanceRecordId id, AttendanceUserId userId) {
+        AttendanceRecord record = records.get(id);
+        if (record == null || !record.userId().equals(userId)) {
+            return false;
+        }
+        records.remove(id);
+        return true;
+    }
+
+    @Override
     public synchronized List<AttendanceRecord> findByUserId(AttendanceUserId userId) {
         return records.values().stream()
                 .filter(record -> record.userId().equals(userId))

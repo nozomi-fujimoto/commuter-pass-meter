@@ -73,6 +73,10 @@ public class AttendanceRecordService {
                 .filter(record -> to == null || !record.attendanceDate().value().isAfter(to));
     }
 
+    public boolean delete(AttendanceRecordId id) {
+        return attendanceRecordRepository.deleteByIdAndUserId(id, new AttendanceUserId(FIXED_USER_ID));
+    }
+
     public AttendanceRecord create(AttendanceRecordRequest request) {
         CommuterPass commuterPass = commuterPassRepository.findActiveByUserId(FIXED_USER_ID)
                 .orElseThrow(() -> new CommuterPassNotFoundException("Active commuter pass was not found"));

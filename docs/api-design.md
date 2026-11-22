@@ -113,7 +113,11 @@
 
 ### DELETE /api/attendance-records/{id}
 
-出社記録を削除する。
+固定ユーザーに属する出社記録を ID で削除する。過去の定期の記録も削除できる。
+
+- 削除成功時は `204 No Content`
+- 対象が存在しない場合、削除済みの場合、または他ユーザーの記録の場合は `404 Not Found`
+- 正の整数として扱えない ID は `400 Bad Request`
 
 ## 3. Dashboard
 
