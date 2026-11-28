@@ -91,6 +91,7 @@ docs/aidlc-progress.md
 
 - Unit開始時は `Current Focus` を更新する
 - Bolt開始時は対象Boltを `in_progress` にする
+- 各Boltで [脅威モデリング図](threat-model.md) を見直し、完了前に同じファイルの図・脅威・対策・検証結果を変更に合わせて更新する。図に変更がない場合も、最終レビュー欄に対象Boltと変更なしの理由を記録する
 - Bolt完了時は `done` にし、検証結果を記録する
 - Unitの全必須Boltが完了したら `verifying` にする
 - 受け入れ条件を満たしたら `learning` にし、[Unitごとの説明セッション](unit-teach-back.md)を行う
@@ -104,10 +105,11 @@ docs/aidlc-progress.md
 1. `docs/aidlc-progress.md` で現在のUnitとBoltを確認する
 2. 対象Unitの受け入れ条件を確認する
 3. 1つのBoltだけを `in_progress` にする
-4. 実装または検証を行う
-5. Boltの結果と検証コマンドを記録する
-6. Unitの状態を必要に応じて更新する
-7. Learn LogまたはNext Actionを残す
+4. 実装前に脅威モデリング図で、触れるデータ・外部入力・信頼境界と必要な対策を確認する
+5. 実装または検証を行い、同じ脅威モデリング図と確認結果を更新する
+6. Boltの結果と検証コマンドを記録する
+7. Unitの状態を必要に応じて更新する
+8. Learn LogまたはNext Actionを残す
 
 ## 7. Initial Progress
 
