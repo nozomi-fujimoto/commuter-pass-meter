@@ -116,6 +116,10 @@ breakEvenAttendanceCount = 23
 remainingAttendanceCount = 11
 ```
 
+## v1.0のリリース判定（U-11）
+
+[実機・復旧テスト](test-plan.md#release-v1)がすべて合格し、既存アプリの動作と本人限定の利用を確認できること。重大な操作障害はリリース前に修正する。
+
 ## 5. Done Definition
 
 MVP は以下を満たしたとき完了とする。

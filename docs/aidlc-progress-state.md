@@ -65,6 +65,12 @@ docs/aidlc-progress.md
 | U-04 | todo |  |  |  |
 | U-05 | todo |  |  |  |
 | U-06 | todo |  |  |  |
+| U-07 | todo |  |  |  |
+| U-08 | todo |  |  |  |
+| U-09 | todo |  |  |  |
+| U-10 | todo |  |  |  |
+| U-11 | todo |  |  |  |
+| U-12 | todo |  |  |  |
 
 ## Bolt Progress
 

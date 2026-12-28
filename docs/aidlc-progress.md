@@ -4,7 +4,7 @@
 
 - Unit: U-04 Attendance History
 - Status: done
-- Active Bolt: なし（U-04 完了）
+- Active Bolt: なし（U-04 完了、次は U-05 の設計案）
 - Last Updated: 2026-12-28
 
 ## Unit Progress
@@ -16,8 +16,14 @@
 | U-02 Attendance Recording | verifying |  | `mvn test -e`, `npm run build` | 出社記録API、日付重複防止、定期期間外拒否、今日の記録済み状態、Dashboard出社ボタンを実装済み。受け入れ確認へ進む |
 | U-03 Dashboard Calculation | done |  | `mvn test -e`（51 tests成功）、`npm test`（16 tests成功）、`npm run build` | 2026-11-03 ユーザーより受け入れテストOKを受領。実装・受け入れ済み。同日ユーザーより理解確認完了の明示を受領 |
 | U-04 Attendance History | done | | `mvn test -e`（全60 tests成功）、`npm test`（全16 tests成功）、`npm run build` | 2026-12-28 AC-010・AC-011の受け入れOKを受領。理解確認完了の報告を受けLearn Logに記録済み |
-| U-05 MVP Experience Polish | todo |  |  | 実利用に向けた体験調整 |
-| U-06 Local Persistence Upgrade | todo |  |  | ローカル永続化 |
+| U-05 既存環境とインフラ基礎 | todo |  |  | リリース準備 |
+| U-06 システム構成と非機能要件 | todo |  |  | リリース準備 |
+| U-07 DB設計と永続化 | todo |  |  | リリース準備 |
+| U-08 コンテナ化 | todo |  |  | リリース準備 |
+| U-09 miniPCへのデプロイ | todo |  |  | リリース準備 |
+| U-10 本人限定アクセス | todo |  |  | リリース準備 |
+| U-11 運用とv1.0リリース | todo |  |  | v1.0判定 |
+| U-12 MVP Experience Polish | todo |  |  | リリース後の改善 |
 
 ## Bolt Progress
 
@@ -81,6 +87,8 @@
 | 2026-10-25 | 計算の入力・結果を値オブジェクトで表し、DashboardのAPI専用DTOで数値・日付に変換する | 業務制約を型で保護し、ドメインモデルとAPI契約の変更を分離するため。既存JSON項目は維持する |
 
 | 2026-11-03 | 履歴一覧は固定ユーザーの全定期を対象にし、出社日の降順で返す | 過去の定期の記録も見返せるようにする。Dashboardの現在有効な定期の集計とは用途が異なるため |
+| 2026-12-28 | 部分的な実装（B）を基本とし、難しい設計課題ではペアプログラミング（C）を採用する | 設計と非機能要件を重点的に学び、ユーザー自身が重要な処理やテストを書いて設計判断を検証するため |
+| 2026-12-28 | U-05〜U-11で個人向け実機リリースを優先。旧U-05はU-12、旧U-06の永続化はU-07に移す | 既存miniPCを活用し、Lv.3の設計判断・障害切り分けとLv.4の復元・再起動・公開範囲検証を学ぶ。過去の記録の番号は当時の計画を示す |
 
 ## Blockers
 

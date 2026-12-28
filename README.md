@@ -8,8 +8,8 @@
 
 - Frontend: React
 - Backend: Spring Boot REST API
-- Database: MVPではH2またはPostgreSQL
-- Auth: MVPではなし。将来的にユーザー認証を追加
+- Database: 現在はインメモリ保存。U-07でPostgreSQLを導入予定
+- Auth: 現在はローカル単一利用。v1.0では本人限定のアクセスを検証予定
 
 ## MVP
 
