@@ -1,5 +1,5 @@
 import { toApiDate } from './dateInput';
-import { FormEvent, useEffect, useState } from 'react';
+import { FormEvent, useEffect, useRef, useState } from 'react';
 import { formatApiError, getInitialView, toFormState } from './commuterPass';
 import { SideNav } from './components/SideNav';
 import { DashboardView } from './views/DashboardView';
@@ -15,6 +15,7 @@ export function App() {
   const [saving, setSaving] = useState(false);
   const [recording, setRecording] = useState(false);
   const [dashboard, setDashboard] = useState<Dashboard | null>(null);
+  const dashboardRequest = useRef<AbortController | null>(null);
   const [recordedToday, setRecordedToday] = useState(false);
   const [attendanceStatusKnown, setAttendanceStatusKnown] = useState(false);
   const [attendanceError, setAttendanceError] = useState('');
@@ -23,19 +24,31 @@ export function App() {
 
   useEffect(() => {
     void loadDashboard();
+    return () => dashboardRequest.current?.abort();
   }, []);
 
   useEffect(() => {
     window.history.replaceState(null, '', `#${view}`);
   }, [view]);
 
-  async function loadDashboard() {
+  function handleRecordDeleted() {
+    setNotice('');
+    setAttendanceError('');
+    void loadDashboard({ preserveForm: true });
+  }
+
+  async function loadDashboard({ preserveForm = false } = {}) {
+    dashboardRequest.current?.abort();
+    const controller = new AbortController();
+    dashboardRequest.current = controller;
+    const { signal } = controller;
     setLoading(true);
     setError('');
     setDashboard(null);
     setAttendanceStatusKnown(false);
     try {
-      const response = await fetch('/api/dashboard');
+      const response = await fetch('/api/dashboard', { signal });
+      if (signal.aborted) return;
       if (response.status === 404) {
         setCommuterPass(null);
         setForm(emptyForm);
@@ -46,15 +59,19 @@ export function App() {
         throw new Error('回収状況を読み込めませんでした。再読み込みしてください。');
       }
       const data = await response.json() as Dashboard;
+      if (signal.aborted) return;
       setDashboard(data);
       setCommuterPass(data.commuterPass);
-      setForm(toFormState(data.commuterPass));
+      if (!preserveForm || !commuterPass) {
+        setForm(toFormState(data.commuterPass));
+      }
       setRecordedToday(data.hasAttendedToday);
       setAttendanceStatusKnown(true);
     } catch (caught) {
+      if (signal.aborted) return;
       setError(caught instanceof Error ? caught.message : '回収状況を読み込めませんでした。再読み込みしてください。');
     } finally {
-      setLoading(false);
+      if (!signal.aborted) setLoading(false);
     }
   }
 
@@ -161,7 +178,7 @@ export function App() {
           onSubmit={handleSubmit}
         />
       )}
-      {view === 'history' && <HistoryView />}
+      {view === 'history' && <HistoryView onRecordDeleted={handleRecordDeleted} />}
     </main>
   );
 }

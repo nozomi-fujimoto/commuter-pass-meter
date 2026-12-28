@@ -3,9 +3,9 @@
 ## Current Focus
 
 - Unit: U-04 Attendance History
-- Status: developing
-- Active Bolt: （次: B-04-04）
-- Last Updated: 2026-11-22
+- Status: done
+- Active Bolt: なし（U-04 完了）
+- Last Updated: 2026-12-28
 
 ## Unit Progress
 
@@ -15,7 +15,7 @@
 | U-01 Commuter Pass Settings | done |  | `mvn test -e`, `npm run build` | 定期情報API、Settings画面、Dashboard表示、API/ドメイン/JSON Test、Frontendコンポーネント分割を実装済み |
 | U-02 Attendance Recording | verifying |  | `mvn test -e`, `npm run build` | 出社記録API、日付重複防止、定期期間外拒否、今日の記録済み状態、Dashboard出社ボタンを実装済み。受け入れ確認へ進む |
 | U-03 Dashboard Calculation | done |  | `mvn test -e`（51 tests成功）、`npm test`（16 tests成功）、`npm run build` | 2026-11-03 ユーザーより受け入れテストOKを受領。実装・受け入れ済み。同日ユーザーより理解確認完了の明示を受領 |
-| U-04 Attendance History | developing | 次: B-04-04 | `mvn test -e`（全60 tests成功） | B-04-03の削除API完了。次はHistory画面の一覧表示 |
+| U-04 Attendance History | done | | `mvn test -e`（全60 tests成功）、`npm test`（全16 tests成功）、`npm run build` | 2026-12-28 AC-010・AC-011の受け入れOKを受領。理解確認完了の報告を受けLearn Logに記録済み |
 | U-05 MVP Experience Polish | todo |  |  | 実利用に向けた体験調整 |
 | U-06 Local Persistence Upgrade | todo |  |  | ローカル永続化 |
 
@@ -59,6 +59,10 @@
 | B-04-01 | done | 出社日の降順で固定ユーザーの履歴を返す一覧APIと期間絞り込みを追加 | `mvn test -e`（全55 tests成功） | 全定期を対象。期間境界を含み、不正日付・逆転範囲は400。専用DTOで記録時点の運賃を返す |
 | B-04-02 | done | 月別出社回数の集計APIを追加 | `mvn test -e`（全57 tests成功） | 履歴一覧と同じ日付条件で絞ってから集計し、新しい年月順に返す |
 | B-04-03 | done | 出社履歴削除APIを追加 | `mvn test -e`（全60 tests成功） | 固定ユーザーの記録のみ削除。削除後の履歴・月別集計・Dashboard APIへの反映を確認 |
+| B-04-04 | done | History画面に出社日・通常運賃換算額・月別出社回数を表示 | `npm test`（全16 tests成功）、`npm run build`、Chromeで表示確認 | API応答を模擬し、一覧・空の状態・エラー・再読み込みの復旧を確認 |
+| B-04-05 | done | History画面で日付確認後に削除し、一覧と月別集計を再取得 | `npm test`（16件成功）、`npm run build`、Chrome（模擬API） | キャンセル、対象ID、処理中の無効化、失敗時の警告と一覧保持、再試行後の更新を確認 |
+| B-04-06 | done | 削除成功後にDashboardを再取得 | `npm test`（16件成功）、`npm run build`、Chrome（模擬API） | 連続削除で先行応答を遅延。2回・800円から0回・0円への更新と出社ボタンの再有効化を確認 |
+| B-04-07 | done | API-006・FE-005成功 | `mvn test -e`（60件）、`npm test`（16件）、`npm run build`、Chrome＋実API（分離環境、確認ダイアログは自動承認） | 2026-12-28分を削除（204）。前日分のみ残り、月別・総回数2→1、累計1,240円→620円、出社ボタン再有効化を確認 |
 
 ## Decisions
 
@@ -105,3 +109,4 @@
 
 | 2026-11-03 | U-03 | 別Codex会話の振り返り後、開発側とコードの動作を確認。出社APIは履歴1件を保存し、Dashboard APIは対象履歴の件数と現在の定期情報から再計算することを説明。記録時点の往復運賃と現在運賃による累計の違い、回収率の丸めと差額による回収判定、0円の値オブジェクトでの拒否、保存成功・集計取得失敗時の表示を確認 | ユーザーより「U03の理解は完了としてください」と明示を受領しdoneへ。U-04 / B-04-02を次の作業とする |
 | 2026-11-03 | U-03 | 計算単体テストは正しい入力に対する計算結果を確認し、画面までの動作は保証しないことを説明。APIテストはMockMvcで実装済みでmvn testに含まれる。push・PR時の自動実行はPhase 6の予定で未導入と確認 | 記録当時の運賃を合計する方式は将来案として区別し、今回の仕様変更は行わない。理解確認で挙がった要確認事項の確認を完了 |
+| 2026-12-28 | U-04 | ユーザーから理解確認OKの報告を受領。月別集計と詳細の関係、履歴の取得・削除・再読み込み、取得失敗時の表示意図、排他制御の必要性、削除テストの観点を説明できた。Dashboard再取得の仕組み、既存テストの内容、DBの重複防止制約が振り返り時の未確認事項。 | Dashboard再取得と同日重複の防止・排他制御をコードとテストで復習する。削除成功通知、テストを学ぶ開発フロー、DB制約、運賃改定時の片道価格の保持方針を検討事項として残す。 |
