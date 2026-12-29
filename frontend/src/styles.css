@@ -307,6 +307,18 @@ h2 {
   list-style: none;
 }
 
+.recentAttendanceList .historyRecord {
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.historyRecord .secondaryButton {
+  color: #942e28;
+  background: #fcecea;
+  padding: 0 12px;
+}
+
 .recentAttendanceList li {
   display: flex;
   justify-content: space-between;

@@ -1,5 +1,6 @@
 package com.example.commuterpassmeter.dashboard;
 
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -128,13 +129,34 @@ class DashboardControllerTest {
                 .andExpect(jsonPath("$.recentAttendanceRecords[0].attendanceDate").value("2026-10-25"));
     }
 
+    @Test
+    void recalculatesDashboardAfterDeletingTodaysRecord() throws Exception {
+        CommuterPass pass = createPass();
+        AttendanceRecord today = save(1, pass.id(), LocalDate.of(2026, 10, 25));
+        save(1, pass.id(), LocalDate.of(2026, 10, 24));
+
+        mockMvc.perform(get("/api/dashboard"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.attendanceCount").value(2))
+                .andExpect(jsonPath("$.hasAttendedToday").value(true));
+        mockMvc.perform(delete("/api/attendance-records/{id}", today.id().value()))
+                .andExpect(status().isNoContent());
+        mockMvc.perform(get("/api/dashboard"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.attendanceCount").value(1))
+                .andExpect(jsonPath("$.monthlyAttendanceCount").value(1))
+                .andExpect(jsonPath("$.normalFareTotal").value(620))
+                .andExpect(jsonPath("$.hasAttendedToday").value(false))
+                .andExpect(jsonPath("$.recentAttendanceRecords[0].attendanceDate").value("2026-10-24"));
+    }
+
     private CommuterPass createPass() {
         return passService.create(new CommuterPassRequest("横浜", "品川", 310, 14200,
                 LocalDate.of(2026, 9, 1), LocalDate.of(2026, 10, 31), null));
     }
 
-    private void save(long userId, long passId, LocalDate date) {
-        records.save(new AttendanceRecord(null, new AttendanceUserId(userId),
+    private AttendanceRecord save(long userId, long passId, LocalDate date) {
+        return records.save(new AttendanceRecord(null, new AttendanceUserId(userId),
                 new AttendanceCommuterPassId(passId), new AttendanceDate(date), new RoundTripFare(620),
                 new AttendanceCreatedAt(LocalDateTime.of(2026, 10, 25, 9, 0))));
     }

@@ -8,8 +8,8 @@
 
 - Frontend: React
 - Backend: Spring Boot REST API
-- Database: MVPではH2またはPostgreSQL
-- Auth: MVPではなし。将来的にユーザー認証を追加
+- Database: 現在はインメモリ保存。U-07でPostgreSQLを導入予定
+- Auth: 現在はローカル単一利用。v1.0では本人限定のアクセスを検証予定
 
 ## MVP
 
@@ -68,6 +68,7 @@ http://localhost:5173
 - [AIDLC Unit/Bolt定義](docs/aidlc-units-and-bolts.md)
 - [AIDLC Progress State](docs/aidlc-progress-state.md)
 - [AIDLC Progress](docs/aidlc-progress.md)
+- [脅威モデリング図](docs/threat-model.md)
 - [受け入れ条件](docs/acceptance-criteria.md)
 - [テスト計画](docs/test-plan.md)
 - [画面設計](docs/screen-design.md)
