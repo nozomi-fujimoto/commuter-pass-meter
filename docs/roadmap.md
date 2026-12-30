@@ -34,6 +34,10 @@ U-04までの機能を既存のUbuntu miniPCで稼働させ、Macを停止して
 
 詳細な分担と受け入れ条件は [Unit/Bolt定義](aidlc-units-and-bolts.md) を参照する。
 
+## v1.0後のKubernetes・AWS学習
+
+定期券メーターのコンテナを使い、ローカルKubernetesでDeployment、Service、自己修復、切り戻しを実験する。その後、AWSでECSとEKSの運用・費用を比較し、EKSへの移行を検証する。検証にはテストデータを使い、予算と削除手順を決めてから環境を作る。本番の移行先は検証後に判断する。
+
 ## リリース後の改善（U-12以降）
 
 - 実際の出社日に使う
